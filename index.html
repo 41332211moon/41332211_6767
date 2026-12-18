@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>命定餅乾塔羅牌占卜館｜《薑餅人王國》角色塔羅互動站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0b0818;
+      --bg-velvet: #150f2e;
+      --bg-card: rgba(24, 17, 52, 0.88);
+      --gold: #e6b85c;
+      --gold-bright: #fde68a;
+      --gold-dim: rgba(230, 184, 92, 0.34);
+      --berry: #ec4899;
+      --violet: #8b5cf6;
+      --text: #faf6ec;
+      --muted: #c4b5d6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(139, 92, 246, 0.22), transparent 42%),
+        radial-gradient(circle at 82% 18%, rgba(236, 72, 153, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(230, 184, 92, 0.12), transparent 50%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Subtle starfield */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 24%, rgba(253, 230, 138, 0.7), transparent),
+        radial-gradient(1px 1px at 34% 68%, rgba(255, 255, 255, 0.5), transparent),
+        radial-gradient(1.5px 1.5px at 78% 30%, rgba(253, 230, 138, 0.65), transparent),
+        radial-gradient(1px 1px at 64% 82%, rgba(255, 255, 255, 0.45), transparent),
+        radial-gradient(1.5px 1.5px at 90% 62%, rgba(236, 72, 153, 0.55), transparent);
+      background-size: 420px 420px;
+      opacity: 0.65;
+      z-index: 0;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(11, 8, 24, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--gold-dim);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gold-bright);
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 900;
+      font-size: 1.12rem;
+      letter-spacing: 0.06em;
+    }
+    .brand-sigil {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle, rgba(230, 184, 92, 0.25), rgba(21, 15, 46, 0.9));
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      box-shadow: 0 0 14px rgba(230, 184, 92, 0.35);
+    }
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-dim);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-pill:hover, .nav-pill.active {
+      color: #150f2e;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      border-color: var(--gold-bright);
+    }
+
+    /* Hero Stage */
+    .hero-stage {
+      position: relative;
+      z-index: 1;
+      padding: 44px 20px 58px;
+      border-bottom: 1px solid var(--gold-dim);
+      background-size: cover;
+      background-position: center;
+      transition: background-image 0.5s ease;
+    }
+    .hero-stage.bg-velvet { background-image: none; }
+    .hero-stage.bg-party { background-image: url('./images/封面08_糖霜派對小測驗.jpg'); }
+    .hero-stage.bg-circus { background-image: url('./images/封面09_奇幻馬戲團樂園.jpg'); }
+    .hero-stage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11, 8, 24, 0.72) 0%, rgba(11, 8, 24, 0.92) 100%);
+      z-index: 0;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .mode-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-dim);
+      background: rgba(230, 184, 92, 0.1);
+      color: var(--gold-bright);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin-bottom: 12px;
+    }
+    .mode-header h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.85rem, 4vw, 2.9rem);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      background: linear-gradient(180deg, #fffbeb 0%, #f5cb75 60%, #d4943a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .mode-header p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 22px;
+      font-size: 0.98rem;
+    }
+
+    /* Mode Switcher */
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(11, 8, 24, 0.75);
+      border: 1.5px solid var(--gold-dim);
+      border-radius: 999px;
+      padding: 5px;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .mode-btn {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.22s;
+    }
+    .mode-btn.active {
+      background: linear-gradient(135deg, var(--berry), var(--violet));
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.35);
+    }
+
+    /* Altar Box */
+    .altar-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--gold-dim);
+      border-radius: 28px;
+      padding: 34px 28px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), inset 0 0 40px rgba(230, 184, 92, 0.06);
+      backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+    }
+    @media (max-width: 600px) { .altar-box { padding: 22px 16px; } }
+
+    /* ================= AUTHENTIC 3D TAROT CARD ================= */
+    .tarot-scene {
+      perspective: 1200px;
+      width: 248px;
+      height: 416px;
+      margin: 0 auto;
+    }
+    .tarot-card-3d {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .tarot-card-3d.is-flipped { transform: rotateY(180deg); }
+
+    .tarot-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    /* Card Back (Ornate Gold Filigree) */
+    .tarot-back {
+      background: radial-gradient(circle at 50% 50%, #2a1b54 0%, #140d2b 72%, #0c071c 100%);
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), inset 0 0 24px rgba(230, 184, 92, 0.25);
+      display: grid;
+      place-items: center;
+      padding: 12px;
+    }
+    .tarot-back-inner {
+      width: 100%;
+      height: 100%;
+      border: 1.5px solid rgba(230, 184, 92, 0.65);
+      border-radius: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background:
+        repeating-linear-gradient(45deg, rgba(230, 184, 92, 0.04) 0px, rgba(230, 184, 92, 0.04) 2px, transparent 2px, transparent 10px);
+    }
+    .tarot-back-inner::before, .tarot-back-inner::after {
+      content: '✦';
+      position: absolute;
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+    .tarot-back-inner::before { top: 8px; }
+    .tarot-back-inner::after { bottom: 8px; }
+
+    /* Card Front (Official Full-Body Character Tarot Frame) */
+    .tarot-front {
+      transform: rotateY(180deg);
+      background: linear-gradient(170deg, #1f173f 0%, #100b24 62%, #1d1338 100%);
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65), 0 0 32px var(--card-glow, rgba(230, 184, 92, 0.35));
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+    }
+    .tarot-front-static {
+      transform: none !important;
+      position: relative;
+      height: 100%;
+    }
+    .tarot-frame {
+      flex: 1;
+      border: 1.5px solid rgba(230, 184, 92, 0.72);
+      border-radius: 11px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, var(--card-glow, rgba(230, 184, 92, 0.28)) 0%, rgba(15, 11, 32, 0.94) 70%);
+    }
+    .tarot-holo {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(125deg, transparent 20%, rgba(255, 255, 255, 0.14) 45%, rgba(253, 230, 138, 0.18) 50%, transparent 72%);
+      opacity: 0.35;
+      transition: opacity 0.2s;
+    }
+    .tarot-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px 4px;
+      font-family: 'Cinzel', 'Noto Serif TC', serif;
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      z-index: 2;
+    }
+    .tarot-arch {
+      flex: 1;
+      margin: 2px 8px 4px;
+      border-radius: 110px 110px 10px 10px;
+      border: 1px solid rgba(230, 184, 92, 0.4);
+      background: radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.14) 0%, rgba(12, 8, 28, 0.45) 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    .tarot-arch img {
+      max-width: 96%;
+      max-height: 245px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+      transition: transform 0.35s ease;
+    }
+    .tarot-arch.reversed img { transform: rotate(180deg); }
+
+    .tarot-plate {
+      margin: 4px 8px 8px;
+      padding: 7px 8px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(230, 184, 92, 0.6);
+      background: linear-gradient(180deg, rgba(28, 20, 56, 0.92), rgba(14, 10, 30, 0.96));
+      text-align: center;
+      z-index: 2;
+    }
+    .tarot-plate .arcana-name {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      letter-spacing: 0.08em;
+    }
+    .tarot-plate .cookie-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 1px;
+    }
+    .tarot-plate .arcana-en {
+      font-family: 'Cinzel', serif;
+      font-size: 0.54rem;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      opacity: 0.85;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mini-tarot-scene .tarot-plate { padding: 4px 5px; margin: 2px 5px 5px; }
+    .mini-tarot-scene .tarot-plate .arcana-name { font-size: 0.78rem; }
+    .mini-tarot-scene .tarot-plate .cookie-sub { font-size: 0.68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-tarot-scene .tarot-plate .arcana-en { display: none; }
+    .mini-tarot-scene .tarot-arch img { max-height: 112px; }
+
+    /* ================= MODE 1: QUIZ ================= */
+    .quiz-progress {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .q-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .q-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--berry));
+      transition: width 0.35s ease;
+    }
+    .q-question {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.18rem, 2.2vw, 1.42rem);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .q-options { display: grid; gap: 12px; }
+    .q-opt {
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 1.5px solid var(--gold-dim);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.2s;
+    }
+    .q-opt:hover {
+      border-color: var(--gold-bright);
+      background: rgba(230, 184, 92, 0.14);
+      transform: translateX(5px);
+    }
+    .q-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #b45309);
+      color: #150f2e;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Pick 1 of 3 face-down cards after quiz */
+    .pick3-wrap { text-align: center; }
+    .pick3-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin: 26px 0 12px;
+    }
+    .mini-tarot-scene {
+      perspective: 1000px;
+      width: 156px;
+      height: 262px;
+    }
+    .mini-tarot-scene:hover .tarot-card-3d:not(.is-flipped) {
+      transform: translateY(-10px) scale(1.03);
+    }
+
+    /* ================= MODE 2: FAN SPREAD INTUITION DRAW ================= */
+    .draw-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .gold-btn {
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #150f2e;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 8px 22px rgba(230, 184, 92, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .gold-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(230, 184, 92, 0.45); }
+    .ghost-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-dim);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold-bright);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .ghost-btn:hover, .ghost-btn.active {
+      border-color: var(--gold-bright);
+      background: rgba(230, 184, 92, 0.16);
+    }
+
+    .fan-spread {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 46px 14px 34px;
+      min-height: 295px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .fan-slot {
+      width: 126px;
+      height: 212px;
+      margin: 0 -22px;
+      cursor: pointer;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.1s;
+      position: relative;
+      flex-shrink: 0;
+    }
+    @media (max-width: 680px) {
+      .fan-slot { width: 96px; height: 162px; margin: 0 -16px; }
+    }
+    .fan-slot:hover {
+      transform: translateY(-24px) scale(1.08) rotate(0deg) !important;
+      z-index: 20 !important;
+    }
+    .fan-spread.shuffling .fan-slot {
+      transform: translateX(0) rotate(0deg) scale(0.92) !important;
+      margin: 0 -58px;
+    }
+
+    /* ================= RESULT READING LAYOUT ================= */
+    .reading-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      align-items: center;
+      animation: fadeUp 0.45s ease;
+    }
+    @media (max-width: 820px) {
+      .reading-grid { grid-template-columns: 1fr; text-align: center; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+    .reading-info {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .position-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      background: rgba(230, 184, 92, 0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+    }
+    @media (max-width: 820px) { .position-badge { margin: 0 auto; } }
+    .reading-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.25;
+    }
+    .reading-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 820px) { .reading-tags { justify-content: center; } }
+    .r-tag {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(139, 92, 246, 0.22);
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      color: #e9d5ff;
+    }
+    .oracle-box {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(230, 184, 92, 0.08);
+      border-left: 4px solid var(--gold);
+      text-align: left;
+    }
+    .oracle-box strong { display: block; color: var(--gold-bright); font-size: 0.84rem; margin-bottom: 4px; }
+    .oracle-box p { font-size: 0.95rem; color: #f8fafc; }
+
+    .build-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      text-align: left;
+    }
+    @media (max-width: 600px) { .build-grid { grid-template-columns: 1fr; } }
+    .b-cell {
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.84rem;
+    }
+    .b-cell strong { display: block; color: var(--gold); font-size: 0.74rem; margin-bottom: 2px; }
+
+    .reading-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    @media (max-width: 820px) { .reading-actions { justify-content: center; } }
+
+    /* ================= FULL 58-CARD TAROT GRIMOIRE ================= */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 54px 20px;
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .sec-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+    .sec-sub { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+
+    .grimoire-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+    }
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .search-input {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-dim);
+      background: rgba(11, 8, 24, 0.7);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      min-width: 210px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--gold-bright); }
+
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 1080px) { .deck-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 820px) { .deck-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .deck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+
+    .deck-item {
+      aspect-ratio: 2 / 3.25;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .deck-item:hover { transform: translateY(-6px) scale(1.02); }
+    .deck-item .tarot-arch img { max-height: 175px; }
+    .deck-item .tarot-top-bar { font-size: 0.7rem; padding: 6px 8px 3px; }
+    .deck-item .tarot-plate { padding: 5px 6px; margin: 3px 6px 6px; }
+    .deck-item .tarot-plate .arcana-name { font-size: 0.82rem; }
+    .deck-item .tarot-plate .cookie-sub { font-size: 0.72rem; }
+    .deck-item .tarot-plate .arcana-en { display: none; }
+
+    /* 3-Min Grimoire Starter Card */
+    .starter-grimoire {
+      background: linear-gradient(135deg, rgba(46, 20, 96, 0.9), rgba(21, 15, 46, 0.95));
+      border: 1.5px solid var(--gold-dim);
+      border-radius: 24px;
+      padding: 30px;
+    }
+    .starter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    @media (max-width: 720px) { .starter-grid { grid-template-columns: 1fr; } }
+    .st-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--gold-dim);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .st-card h4 { color: var(--gold-bright); margin-bottom: 6px; font-size: 1rem; }
+    .st-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(6, 4, 16, 0.86);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      max-width: 880px;
+      width: 100%;
+      background: linear-gradient(160deg, #1b133a, #0e0a21);
+      border: 2px solid var(--gold);
+      border-radius: 26px;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-dim);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold-bright);
+      font-weight: 900;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #150f2e;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 300;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    #top, #grimoire, #starter, #altarMount { scroll-margin-top: 76px; }
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid var(--gold-dim);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-sigil">🌙</span>
+        <span>命定餅乾塔羅占卜館</span>
+      </a>
+      <div class="nav-tabs">
+        <button class="nav-pill" id="bgBtn" onclick="cycleBg()">✨ 場景：星夜絨布</button>
+        <a class="nav-pill" href="#grimoire">📖 58 張塔羅全圖鑑</a>
+        <a class="nav-pill" href="#starter">🍪 3 分鐘入坑卡</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-stage bg-velvet" id="top">
+    <div class="hero-inner">
+      <div class="mode-header">
+        <div class="eyebrow">✦ COOKIE RUN: KINGDOM TAROT ARCANA ✦</div>
+        <h1>《薑餅人王國》角色塔羅牌占卜</h1>
+        <p>收錄 22 張正統大阿爾克那與 36 張星辰／聯動特別牌（共 58 位官方角色完整立繪）。透過命運問答或直覺翻牌，揭曉你的命定餅乾與專屬攻略！</p>
+        <div class="mode-switch">
+          <button class="mode-btn active" id="btnModeQuiz" onclick="switchMode('quiz')">🔮 命定問答占卜</button>
+          <button class="mode-btn" id="btnModeDraw" onclick="switchMode('draw')">🃏 直覺抽牌（今日運勢）</button>
+        </div>
+      </div>
+
+      <div class="altar-box" id="altarMount"></div>
+    </div>
+  </section>
+
+  <!-- Full 58-Card Tarot Grimoire -->
+  <section class="container" id="grimoire">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:6px;">THE GRAND TAROT GRIMOIRE</div>
+        <h2 class="sec-title">全 58 張餅乾塔羅牌典藏圖鑑</h2>
+        <p class="sec-sub">點擊任一張塔羅牌即可展開完整命運解讀、官方高清立繪與一句話養成指南。</p>
+      </div>
+    </div>
+
+    <div class="grimoire-bar">
+      <div class="filter-pills" id="deckFilters">
+        <button class="ghost-btn active" data-group="all">全部牌組 (58)</button>
+        <button class="ghost-btn" data-group="major">🌟 大阿爾克那 (22)</button>
+        <button class="ghost-btn" data-group="star">✨ 星辰特別牌 (25)</button>
+        <button class="ghost-btn" data-group="collab">👑 聯動隱藏牌 (11)</button>
+      </div>
+      <input type="text" class="search-input" id="deckSearch" placeholder="🔍 搜尋餅乾名或牌名..." />
+    </div>
+
+    <div class="deck-grid" id="deckGrid"></div>
+  </section>
+
+  <!-- 3-Min Beginner Grimoire -->
+  <section class="container" id="starter" style="padding-top:0;">
+    <div class="starter-grimoire">
+      <div class="eyebrow" style="margin-bottom:6px;">3-MIN KINGDOM STARTER GUIDE</div>
+      <h2 class="sec-title" style="font-size:1.5rem;">🎉 抽到本命餅乾了嗎？3 分鐘王國入坑懶人卡</h2>
+      <div class="starter-grid">
+        <div class="st-card">
+          <h4>1. 開局抽卡不踩雷</h4>
+          <p>下載《薑餅人王國》後先推主線領新手水晶，水晶留著抽當期 UP 池與買地標，別拿去換金幣！</p>
+        </div>
+        <div class="st-card">
+          <h4>2. 萬用 5 人陣型公式</h4>
+          <p>「1～2 前排坦 ＋ 2 主力輸出 ＋ 1 補師／輔助」，把星星果凍集中餵給這 5 隻主力戰力飆最快。</p>
+        </div>
+        <div class="st-card">
+          <h4>3. 配料顏色秒記口訣</h4>
+          <p>打手裝「🔴 紅・覆盆莓（攻）」、補輔裝「🟣 紫・巧克力（冷卻）」、坦克裝「🟤 棕・杏仁（減傷）」。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Card Detail Modal -->
+  <div class="modal-bg" id="modalBg" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已複製你的塔羅占卜結果，快分享給朋友互測吧！</div>
+
+  <footer>
+    《薑餅人王國》命定餅乾塔羅牌占卜館 ｜ 收錄 58 位官方完整立繪角色 ｜ 2026
+  </footer>
+
+  <script src="./cards-data.js"></script>
+  <script>
+    const majorCards = TAROT_CARDS.filter(c => c.group === 'major');
+    let currentMode = 'quiz'; // 'quiz' | 'draw'
+
+    // Quiz State
+    let quizStep = -1; // -1 intro, 0..3 questions, 4 pick-1-of-3, 5 revealed
+    let soulVec = [0, 0, 0, 0];
+    let quizResultCard = majorCards[1]; // default Shadow Milk
+
+    // Draw State
+    let drawPoolMode = 'major'; // 'major' | 'all'
+    let drawSpreadCards = [];
+    let drawPicked = null; // { card, reversed }
+
+    // Decorative SVG for Tarot Card Back
+    function cardBackHTML(hintText) {
+      return `
+        <div class="tarot-face tarot-back">
+          <div class="tarot-back-inner">
+            <svg width="78" height="78" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.92;">
+              <circle cx="50" cy="50" r="42" stroke="#e6b85c" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <circle cx="50" cy="50" r="30" stroke="#fde68a" stroke-width="1.2"/>
+              <polygon points="50,12 58,42 88,50 58,58 50,88 42,58 12,50 42,42" stroke="#e6b85c" stroke-width="1.5" fill="rgba(230,184,92,0.16)"/>
+              <circle cx="50" cy="50" r="9" fill="#fde68a"/>
+              <circle cx="54" cy="48" r="7" fill="#1b123a"/>
+            </svg>
+            ${hintText ? `<div style="margin-top:14px;font-size:0.74rem;letter-spacing:0.16em;color:#fde68a;font-weight:700;">${hintText}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function cardFrontHTML(card, isStatic, isReversed) {
+      const staticCls = isStatic ? 'tarot-front-static' : '';
+      const revCls = isReversed ? 'reversed' : '';
+      return `
+        <div class="tarot-face tarot-front ${staticCls}" style="--card-glow:${card.glow};">
+          <div class="tarot-frame">
+            <div class="tarot-holo"></div>
+            <div class="tarot-top-bar">
+              <span>✦</span>
+              <span>${card.numeral}</span>
+              <span>✦</span>
+            </div>
+            <div class="tarot-arch ${revCls}">
+              <img src="./images/cookies/${encodeURIComponent(card.img)}" alt="${card.name}" loading="lazy" />
+            </div>
+            <div class="tarot-plate">
+              <div class="arcana-name">${card.arcanaZh}</div>
+              <div class="cookie-sub">${card.name}</div>
+              <div class="arcana-en">${card.arcanaEn}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function readingLayoutHTML(card, isReversed, contextType) {
+      const posLabel = isReversed ? '🌙 逆位啟示・REVERSED' : '☀️ 正位啟示・UPRIGHT';
+      const oracleText = isReversed ? card.reversed : card.oracle;
+      const actionBtns = contextType === 'quiz'
+        ? `
+          <button class="gold-btn" onclick="copyReading('${card.id}', ${isReversed})">📋 複製我的塔羅結果</button>
+          <button class="ghost-btn" onclick="startQuiz()">🔄 重新占卜</button>
+          <button class="ghost-btn" onclick="switchMode('draw')">🃏 去玩直覺抽牌</button>
+        `
+        : contextType === 'draw'
+        ? `
+          <button class="gold-btn" onclick="copyReading('${card.id}', ${isReversed})">📋 複製今日運勢</button>
+          <button class="ghost-btn" onclick="initDrawSpread(true)">✨ 洗牌再抽一張</button>
+          <button class="ghost-btn" onclick="switchMode('quiz')">🔮 試試命定問答</button>
+        `
+        : `
+          <button class="gold-btn" onclick="copyReading('${card.id}', false)">📋 複製此牌角色攻略</button>
+          <button class="ghost-btn" onclick="closeModal()">關閉圖鑑</button>
+        `;
+
+      return `
+        <div class="reading-grid">
+          <div class="tarot-scene" id="activeTiltScene">
+            <div class="tarot-card-3d is-flipped" onclick="this.classList.toggle('is-flipped')" title="點擊可翻轉牌背／牌面">
+              ${cardBackHTML('CLICK TO FLIP')}
+              ${cardFrontHTML(card, false, isReversed)}
+            </div>
+          </div>
+          <div class="reading-info">
+            <span class="position-badge">${card.numeral}・${card.arcanaZh} ｜ ${posLabel}</span>
+            <h2 class="reading-title">${card.name} <span style="font-size:0.65em;color:#fde68a;font-weight:700;">— ${card.persona}</span></h2>
+            <div class="reading-tags">
+              ${card.tags.map(t => `<span class="r-tag">${t}</span>`).join('')}
+            </div>
+            <div class="oracle-box">
+              <strong>🔮 塔羅命運神諭</strong>
+              <p>${oracleText}</p>
+            </div>
+            <div class="build-grid">
+              <div class="b-cell"><strong>📍 推薦站位</strong>${card.pos}</div>
+              <div class="b-cell"><strong>🎨 推薦配料</strong>${card.topping}</div>
+              <div class="b-cell"><strong>🤝 靈魂搭檔</strong>${card.partner}</div>
+            </div>
+            <div class="b-cell" style="text-align:left;background:rgba(236,72,153,0.1);border-color:rgba(236,72,153,0.35);">
+              <strong>💡 新手一句話攻略</strong>${card.playstyle}
+            </div>
+            <div class="b-cell" style="text-align:left;">
+              <strong>🍀 今日幸運色＆行動</strong>${card.lucky}
+            </div>
+            <div class="reading-actions">${actionBtns}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function attachTilt() {
+      const scene = document.getElementById('activeTiltScene');
+      if (!scene) return;
+      scene.onmousemove = (e) => {
+        const rect = scene.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        scene.style.transform = `rotateX(${(-y * 12).toFixed(1)}deg) rotateY(${(x * 14).toFixed(1)}deg)`;
+      };
+      scene.onmouseleave = () => { scene.style.transform = ''; };
+    }
+
+    // ==================== MODE 1: QUIZ ====================
+    function renderQuiz() {
+      const mount = document.getElementById('altarMount');
+      if (quizStep === -1) {
+        mount.innerHTML = `
+          <div style="text-align:center;padding:12px 0;">
+            <div style="display:flex;justify-content:center;gap:14px;margin-bottom:24px;flex-wrap:wrap;">
+              <div class="mini-tarot-scene" style="width:118px;height:198px;transform:rotate(-8deg);">
+                <div class="tarot-card-3d is-flipped">${cardBackHTML('')}${cardFrontHTML(majorCards[1], false, false)}</div>
+              </div>
+              <div class="mini-tarot-scene" style="width:128px;height:214px;transform:translateY(-10px);z-index:2;">
+                <div class="tarot-card-3d is-flipped">${cardBackHTML('')}${cardFrontHTML(majorCards[5], false, false)}</div>
+              </div>
+              <div class="mini-tarot-scene" style="width:118px;height:198px;transform:rotate(8deg);">
+                <div class="tarot-card-3d is-flipped">${cardBackHTML('')}${cardFrontHTML(majorCards[19], false, false)}</div>
+              </div>
+            </div>
+            <h2 style="font-family:'Noto Serif TC',serif;font-size:1.55rem;color:#fde68a;margin-bottom:10px;">準備好翻開屬於你的大阿爾克那了嗎？</h2>
+            <p style="color:#c4b5d6;max-width:520px;margin:0 auto 24px;font-size:0.95rem;">回答 4 道王國星夜問答，系統將從 22 張正統餅乾塔羅牌中感應與你靈魂共振的命定角色，最後由你親手翻牌揭曉！</p>
+            <button class="gold-btn" style="font-size:1.05rem;padding:14px 36px;" onclick="startQuiz()">🔮 開始命定問答占卜 ▶</button>
+          </div>
+        `;
+      } else if (quizStep < TAROT_QUESTIONS.length) {
+        const q = TAROT_QUESTIONS[quizStep];
+        const pct = Math.round(((quizStep + 1) / TAROT_QUESTIONS.length) * 100);
+        mount.innerHTML = `
+          <div class="quiz-progress">
+            <span style="color:#fde68a;font-weight:900;font-size:0.86rem;">星象感應 ${quizStep + 1} / ${TAROT_QUESTIONS.length}</span>
+            <div class="q-track"><div class="q-fill" style="width:${pct}%"></div></div>
+          </div>
+          <div class="q-question">${q.q}</div>
+          <div class="q-options">
+            ${q.options.map((o, idx) => `
+              <button class="q-opt" onclick="answerQuiz(${idx})">
+                <span class="q-letter">${o.label}</span>
+                <span>${o.text}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (quizStep === 4) {
+        mount.innerHTML = `
+          <div class="pick3-wrap">
+            <div class="eyebrow" style="margin-bottom:8px;">✦ 靈魂共振完成 ✦</div>
+            <h2 style="font-family:'Noto Serif TC',serif;font-size:1.5rem;color:#fde68a;">請憑直覺點選一張命運之牌翻開！</h2>
+            <p style="color:#c4b5d6;font-size:0.92rem;margin-top:6px;">三張牌已與你的問答頻率共鳴，輕觸任一張揭曉你的命定餅乾塔羅</p>
+            <div class="pick3-row">
+              ${[0, 1, 2].map(i => `
+                <div class="mini-tarot-scene" onclick="flipQuizPick(this)">
+                  <div class="tarot-card-3d">
+                    ${cardBackHTML('點我翻牌')}
+                    ${cardFrontHTML(quizResultCard, false, false)}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        mount.innerHTML = readingLayoutHTML(quizResultCard, false, 'quiz');
+        attachTilt();
+      }
+    }
+
+    function startQuiz() {
+      soulVec = [0, 0, 0, 0];
+      quizStep = 0;
+      renderQuiz();
+    }
+
+    function answerQuiz(optIdx) {
+      const add = TAROT_QUESTIONS[quizStep].options[optIdx].add;
+      for (let i = 0; i < 4; i++) soulVec[i] += add[i];
+      quizStep++;
+      if (quizStep >= TAROT_QUESTIONS.length) {
+        // Normalize average vector (0..10) and find closest Major Arcana
+        const avg = soulVec.map(v => v / TAROT_QUESTIONS.length);
+        let best = majorCards[0];
+        let bestDist = Infinity;
+        majorCards.forEach(c => {
+          const d = Math.hypot(c.vec[0]-avg[0], c.vec[1]-avg[1], c.vec[2]-avg[2], c.vec[3]-avg[3]);
+          if (d < bestDist) { bestDist = d; best = c; }
+        });
+        quizResultCard = best;
+      }
+      renderQuiz();
+    }
+
+    function flipQuizPick(sceneEl) {
+      const card3d = sceneEl.querySelector('.tarot-card-3d');
+      if (card3d.classList.contains('is-flipped')) return;
+      card3d.classList.add('is-flipped');
+      setTimeout(() => {
+        quizStep = 5;
+        renderQuiz();
+      }, 780);
+    }
+
+    // ==================== MODE 2: INTUITION DRAW ====================
+    function initDrawSpread(withShuffleAnim) {
+      drawPicked = null;
+      const pool = drawPoolMode === 'major' ? [...majorCards] : [...TAROT_CARDS];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      drawSpreadCards = pool.slice(0, 7);
+      renderDraw(withShuffleAnim);
+    }
+
+    function setDrawPool(mode) {
+      drawPoolMode = mode;
+      initDrawSpread(true);
+    }
+
+    function renderDraw(animateShuffle) {
+      const mount = document.getElementById('altarMount');
+      if (drawPicked) {
+        mount.innerHTML = readingLayoutHTML(drawPicked.card, drawPicked.reversed, 'draw');
+        attachTilt();
+        return;
+      }
+      const angles = [-18, -12, -6, 0, 6, 12, 18];
+      const yOffs = [22, 10, 3, 0, 3, 10, 22];
+      mount.innerHTML = `
+        <div style="text-align:center;">
+          <h2 style="font-family:'Noto Serif TC',serif;font-size:1.45rem;color:#fde68a;margin-bottom:6px;">靜下心默念問題，憑直覺抽取一張塔羅牌</h2>
+          <p style="color:#c4b5d6;font-size:0.9rem;margin-bottom:18px;">內含正位與逆位雙重神諭解析，可自由切換「22 張正統大阿爾克那」或「58 張全王國大牌組（含聯動隱藏牌）」</p>
+          <div class="draw-controls">
+            <button class="ghost-btn ${drawPoolMode === 'major' ? 'active' : ''}" onclick="setDrawPool('major')">🌟 22 張大阿爾克那</button>
+            <button class="ghost-btn ${drawPoolMode === 'all' ? 'active' : ''}" onclick="setDrawPool('all')">👑 58 張全角色牌組</button>
+            <button class="gold-btn" onclick="initDrawSpread(true)">✨ 重新洗牌</button>
+          </div>
+          <div class="fan-spread ${animateShuffle ? 'shuffling' : ''}" id="fanSpread">
+            ${drawSpreadCards.map((c, i) => `
+              <div class="fan-slot" style="transform:rotate(${angles[i]}deg) translateY(${yOffs[i]}px);z-index:${i+1};" onclick="pickFanCard(${i})">
+                <div class="tarot-card-3d" style="width:100%;height:100%;">
+                  ${cardBackHTML('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div style="font-size:0.82rem;color:#c4b5d6;margin-top:4px;">▲ 點擊任一張覆蓋的塔羅牌立即翻開 ▲</div>
+        </div>
+      `;
+      if (animateShuffle) {
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            const el = document.getElementById('fanSpread');
+            if (el) el.classList.remove('shuffling');
+          }, 120);
+        });
+      }
+    }
+
+    function pickFanCard(idx) {
+      const card = drawSpreadCards[idx];
+      const reversed = Math.random() < 0.28; // 28% chance of fun reversed advice
+      drawPicked = { card, reversed };
+      renderDraw(false);
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      document.getElementById('btnModeQuiz').classList.toggle('active', mode === 'quiz');
+      document.getElementById('btnModeDraw').classList.toggle('active', mode === 'draw');
+      if (mode === 'quiz') renderQuiz();
+      else initDrawSpread(true);
+    }
+
+    // ==================== FULL 58-CARD GRIMOIRE ====================
+    let activeGroup = 'all';
+    let searchTerm = '';
+
+    function renderDeckGrid() {
+      const grid = document.getElementById('deckGrid');
+      const list = TAROT_CARDS.filter(c => {
+        const gOk = activeGroup === 'all' || c.group === activeGroup;
+        const q = searchTerm.trim().toLowerCase();
+        const sOk = !q || c.name.toLowerCase().includes(q) || c.arcanaZh.toLowerCase().includes(q) || c.arcanaEn.toLowerCase().includes(q) || c.persona.toLowerCase().includes(q);
+        return gOk && sOk;
+      });
+      grid.innerHTML = '';
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:#c4b5d6;">找不到符合「${searchTerm}」的餅乾塔羅牌，換個關鍵字試試看！</div>`;
+        return;
+      }
+      list.forEach(c => {
+        const wrap = document.createElement('div');
+        wrap.className = 'deck-item';
+        wrap.innerHTML = cardFrontHTML(c, true, false);
+        wrap.onclick = () => openCardModal(c);
+        grid.appendChild(wrap);
+      });
+    }
+
+    document.querySelectorAll('#deckFilters .ghost-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#deckFilters .ghost-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeGroup = btn.dataset.group;
+        renderDeckGrid();
+      };
+    });
+    document.getElementById('deckSearch').addEventListener('input', (e) => {
+      searchTerm = e.target.value;
+      renderDeckGrid();
+    });
+
+    function openCardModal(card) {
+      document.getElementById('modalBody').innerHTML = readingLayoutHTML(card, false, 'modal');
+      document.getElementById('modalBg').classList.add('open');
+      attachTilt();
+    }
+    function closeModal() {
+      document.getElementById('modalBg').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // Share Copy
+    function copyReading(cardId, isReversed) {
+      const c = TAROT_CARDS.find(x => x.id === cardId);
+      if (!c) return;
+      const posTxt = isReversed ? '逆位' : '正位';
+      const oracle = isReversed ? c.reversed : c.oracle;
+      const text = `🔮 我在《薑餅人王國》角色塔羅抽中了【${c.numeral}・${c.arcanaZh}（${posTxt}）】\n🍪 命定餅乾：${c.name}（${c.persona}）\n✨ 神諭：${oracle}\n📍 站位：${c.pos}｜配料：${c.topping}｜搭檔：${c.partner}\n🍀 今日幸運：${c.lucky}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    // Background switcher
+    let bgIdx = 0;
+    const bgs = [
+      { cls: 'bg-velvet', label: '✨ 場景：星夜絨布' },
+      { cls: 'bg-party', label: '🧁 場景：糖霜派對' },
+      { cls: 'bg-circus', label: '🎪 場景：奇幻馬戲團' }
+    ];
+    function cycleBg() {
+      const hero = document.getElementById('top');
+      hero.classList.remove(bgs[bgIdx].cls);
+      bgIdx = (bgIdx + 1) % bgs.length;
+      hero.classList.add(bgs[bgIdx].cls);
+      document.getElementById('bgBtn').textContent = bgs[bgIdx].label;
+    }
+
+    // Init
+    renderQuiz();
+    renderDeckGrid();
+  </script>
+</body>
+</html>
